@@ -1,0 +1,66 @@
+<%- include('./partials/header.ejs') %>
+<div class="container mx-auto p-6">
+    <div class="max-w-lg mx-auto bg-gray-800 p-6 border border-gray-700 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold mb-4 text-white">Edit Hisaab Here..</h2>
+        <form action="/hisaab/edit/<%=selectedHisaab._id%>" method="post">
+            <!-- Title Input -->
+            <div class="mb-4">
+                <input name="title" type="text" value="<%= selectedHisaab.title %>" placeholder="Shopping Hisaab, Ghar ka Kharch..."
+                    class="w-full p-2 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400">
+            </div>
+
+            <!-- Description Input -->
+            <div class="mb-4">
+                <textarea name="description" placeholder="Daal, Aata, Cheeni"
+                    class="resize-none w-full p-2 border border-gray-700 rounded h-32 bg-gray-900 text-white placeholder-gray-400"><%= selectedHisaab.description %></textarea>
+            </div>
+
+            <!-- Encrypt Checkbox and Passcode Input -->
+            <div class="mb-4">
+                <label class="inline-flex items-center text-white">
+                    <% if(selectedHisaab.encrypted) { %>
+                        <input name="encrypted" type="checkbox" checked class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } else { %>
+                        <input name="encrypted" type="checkbox" class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } %>
+                    <span class="ml-2">Encrypt this file</span>
+                </label>
+                <input name="passcode" value="<%=selectedHisaab.passcode %>" type="password" placeholder="Passcode"
+                    class="w-full mt-2 p-2 border border-gray-700 rounded bg-gray-900 text-white placeholder-gray-400">
+            </div>
+
+            <!-- Shareable Checkbox -->
+            <div class="mb-4">
+                <label class="inline-flex items-center text-white">
+                    <% if(selectedHisaab.shareable) { %>
+                        <input name="shareable" checked type="checkbox" class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } else { %>
+                        <input name="shareable" type="checkbox" class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } %>
+                    <span class="ml-2">Shareable file?</span>
+                </label>
+            </div>
+
+            <!-- Edit Permissions Checkbox -->
+            <div class="mb-4">
+                <label class="inline-flex items-center text-white">
+                    <% if(selectedHisaab.editpermissions) { %>
+                        <input name="editpermissions" type="checkbox" checked class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } else { %>
+                        <input name="editpermissions" type="checkbox" class="form-checkbox text-blue-500 bg-gray-900 border-gray-700">
+                    <% } %>
+                    <span class="ml-2">Edit permissions.</span>
+                </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div>
+                <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white p-2 rounded transition">
+                    Edit Your Hisaab
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <%- include('./partials/footer.ejs') %>
